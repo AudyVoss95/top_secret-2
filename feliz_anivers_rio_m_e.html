@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversário, Mãe!</title>
+    
+    <!-- Fontes elegantes do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Paleta de Cores Botânica e Sofisticada */
+        :root {
+            --bg-cream: #F8F6F0;
+            --bg-card: #FFFFFF;
+            --sage-light: #E8EFE9;
+            --sage: #7A9A7E;
+            --moss: #3B5241;
+            --moss-dark: #25362A;
+            --gold: #C5A059;
+            --gold-light: #E4CFA3;
+            --terracotta: #C27B66;
+            --text-main: #333A34;
+            --text-muted: #5C6B5E;
+            --shadow-soft: 0 15px 35px rgba(59, 82, 65, 0.08);
+            --shadow-gold: 0 10px 25px rgba(197, 160, 89, 0.15);
+        }
+
+        /* Reset e Configurações Básicas */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Canvas de partículas (confetes e pétalas/folhas) */
+        #effects-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Tipografia */
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+            color: var(--moss-dark);
+        }
+
+        /* Animações de Entrada */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Botões */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 34px;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--moss) 0%, #4E6B55 100%);
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px rgba(59, 82, 65, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(59, 82, 65, 0.35);
+            background: linear-gradient(135deg, var(--moss-dark) 0%, var(--moss) 100%);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, #D4B26F 100%);
+            color: #FFFFFF;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(197, 160, 89, 0.35);
+        }
+
+        /* SEÇÃO 1: HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background: radial-gradient(circle at top right, #EEF3EE 0%, var(--bg-cream) 55%, #F2EAE1 100%);
+            overflow: hidden;
+        }
+
+        /* Decorações Botânicas nas bordas do Hero */
+        .botanical-corner {
+            position: absolute;
+            width: clamp(160px, 24vw, 320px);
+            opacity: 0.22;
+            pointer-events: none;
+            animation: floatSlow 8s ease-in-out infinite;
+        }
+
+        .corner-top-left {
+            top: -20px;
+            left: -20px;
+            transform: rotate(15deg);
+        }
+
+        .corner-bottom-right {
+            bottom: -20px;
+            right: -20px;
+            transform: rotate(195deg);
+            animation-delay: 2s;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border: 1px solid var(--gold);
+            border-radius: 50px;
+            color: var(--moss);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(4px);
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .hero-icon {
+            width: 56px;
+            height: 56px;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            animation: fadeUp 1.1s ease forwards;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 6vw, 4.8rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+            animation: fadeUp 1.2s ease forwards;
+        }
+
+        .hero h1 span {
+            color: var(--sage);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .hero p {
+            font-size: clamp(1.05rem, 2vw, 1.3rem);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            animation: fadeUp 1.35s ease forwards;
+        }
+
+        .hero-actions {
+            animation: fadeUp 1.5s ease forwards;
+        }
+
+        /* Divisor Botânico Elegante */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 3rem auto;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .divider-line {
+            height: 1px;
+            flex: 1;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* Container Geral */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        /* SEÇÃO 2: CARTA PRINCIPAL (Papelaria Fina) */
+        .letter-wrapper {
+            padding: 16px;
+            background: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .letter-paper {
+            border: 1.5px solid var(--gold-light);
+            border-radius: 10px;
+            padding: clamp(2rem, 5vw, 4rem);
+            background-color: #FFFEFA;
+            position: relative;
+            text-align: center;
+        }
+
+        .letter-seal {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--gold) 0%, #B38D46 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -5rem auto 2rem;
+            box-shadow: 0 6px 18px rgba(197, 160, 89, 0.35);
+            color: white;
+            border: 4px solid #FFFFFF;
+        }
+
+        .letter-subtitle {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--terracotta);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .letter-paper h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            margin-bottom: 2rem;
+            color: var(--moss-dark);
+        }
+
+        .letter-body {
+            text-align: left;
+            font-size: 1.1rem;
+            color: #444C45;
+            line-height: 1.9;
+        }
+
+        .letter-body p {
+            margin-bottom: 1.4rem;
+        }
+
+        .letter-body .salutation {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--moss);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .letter-signature {
+            margin-top: 2.5rem;
+            text-align: right;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            color: var(--moss-dark);
+            font-style: italic;
+        }
+
+        /* SEÇÃO 3: 4 CARDS INTERATIVOS */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tribute-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem 1.6rem;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(122, 154, 126, 0.18);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 270px;
+            justify-content: center;
+        }
+
+        .tribute-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sage), var(--gold));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .tribute-card:hover,
+        .tribute-card.active {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(59, 82, 65, 0.12);
+            border-color: var(--gold-light);
+        }
+
+        .tribute-card:hover::before,
+        .tribute-card.active::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: var(--sage-light);
+            color: var(--moss);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+            transition: all 0.4s ease;
+        }
+
+        .tribute-card:hover .card-icon,
+        .tribute-card.active .card-icon {
+            background: var(--moss);
+            color: var(--gold-light);
+            transform: scale(1.08);
+        }
+
+        .tribute-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.7rem;
+            color: var(--moss-dark);
+        }
+
+        .card-hint {
+            font-size: 0.82rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            transition: opacity 0.3s ease;
+        }
+
+        .card-message {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            margin-top: 0;
+        }
+
+        .tribute-card:hover .card-message,
+        .tribute-card.active .card-message {
+            max-height: 180px;
+            opacity: 1;
+            margin-top: 0.8rem;
+        }
+
+        .tribute-card:hover .card-hint,
+        .tribute-card.active .card-hint {
+            opacity: 0;
+            height: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* SEÇÃO 4: INTERATIVA (Regar com Carinho) */
+        .interactive-section {
+            background: linear-gradient(180deg, var(--sage-light) 0%, var(--bg-cream) 100%);
+            border-radius: 28px;
+            padding: clamp(2.5rem, 6vw, 4.5rem) 2rem;
+            text-align: center;
+            box-shadow: inset 0 2px 15px rgba(59, 82, 65, 0.04);
+            margin-top: 2rem;
+            border: 1px solid rgba(197, 160, 89, 0.25);
+        }
+
+        .plant-stage {
+            width: 190px;
+            height: 200px;
+            margin: 1.5rem auto 2rem;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            position: relative;
+            overflow: visible;
+        }
+
+        .plant-svg {
+            overflow: visible;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Animação do SVG da Planta Florescendo */
+        .plant-svg .stem {
+            transform-origin: 100px 170px;
+            transform: scaleY(0.35);
+            transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .plant-svg .leaf-left {
+            transform-origin: 100px 132px;
+            transform: scale(0.25);
+            opacity: 0.45;
+            transition: all 1s ease 0.25s;
+        }
+
+        .plant-svg .leaf-right {
+            transform-origin: 100px 120px;
+            transform: scale(0.25);
+            opacity: 0.45;
+            transition: all 1s ease 0.35s;
+        }
+
+        /* Animação aplicada apenas ao grupo interno para nunca sobrescrever translate(100, 75) */
+        .plant-svg .flower-bloom {
+            transform-origin: 0px 0px;
+            transform: scale(0);
+            opacity: 0;
+            transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s, opacity 0.8s ease 0.6s;
+        }
+
+        .plant-stage.bloomed .stem {
+            transform: scaleY(1);
+        }
+
+        .plant-stage.bloomed .leaf-left,
+        .plant-stage.bloomed .leaf-right {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .plant-stage.bloomed .flower-bloom {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .plant-stage.bloomed .flower {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .love-message-box {
+            max-width: 580px;
+            margin: 2rem auto 0;
+            padding: 1.5rem;
+            background: #FFFFFF;
+            border-radius: 14px;
+            border-left: 4px solid var(--gold);
+            box-shadow: var(--shadow-soft);
+            display: none;
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .love-message-box p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--moss-dark);
+        }
+
+        .love-counter {
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            color: var(--sage);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 3rem 1.5rem 4rem;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        footer .heart {
+            color: var(--terracotta);
+            display: inline-block;
+            animation: floatSlow 3s ease-in-out infinite;
+        }
+
+        /* Ajustes Responsivos */
+        @media (max-width: 640px) {
+            .letter-paper {
+                padding: 1.8rem 1.3rem;
+            }
+            .letter-seal {
+                margin: -4rem auto 1.5rem;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas para confetes, pétalas e corações -->
+    <canvas id="effects-canvas"></canvas>
+
+    <!-- 1. SEÇÃO HERO -->
+    <header class="hero">
+        <!-- Ramo Botânico Canto Superior Esquerdo (SVG) -->
+        <svg class="botanical-corner corner-top-left" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 10 C 60 50, 100 100, 160 180" stroke="#3B5241" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M40 35 C 70 20, 95 25, 100 45 C 80 55, 55 50, 40 35 Z" fill="#7A9A7E"/>
+            <path d="M55 60 C 30 80, 25 110, 45 120 C 65 100, 68 80, 55 60 Z" fill="#3B5241"/>
+            <path d="M85 88 C 120 75, 145 85, 150 105 C 125 115, 100 105, 85 88 Z" fill="#7A9A7E"/>
+            <path d="M105 115 C 80 140, 78 165, 98 175 C 118 155, 118 135, 105 115 Z" fill="#3B5241"/>
+            <circle cx="160" cy="180" r="6" fill="#C5A059"/>
+        </svg>
+
+        <!-- Ramo Botânico Canto Inferior Direito (SVG) -->
+        <svg class="botanical-corner corner-bottom-right" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 10 C 60 50, 100 100, 160 180" stroke="#3B5241" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M40 35 C 70 20, 95 25, 100 45 C 80 55, 55 50, 40 35 Z" fill="#7A9A7E"/>
+            <path d="M55 60 C 30 80, 25 110, 45 120 C 65 100, 68 80, 55 60 Z" fill="#3B5241"/>
+            <path d="M85 88 C 120 75, 145 85, 150 105 C 125 115, 100 105, 85 88 Z" fill="#7A9A7E"/>
+            <path d="M105 115 C 80 140, 78 165, 98 175 C 118 155, 118 135, 105 115 Z" fill="#3B5241"/>
+            <circle cx="160" cy="180" r="6" fill="#C5A059"/>
+        </svg>
+
+        <div class="hero-badge">
+            <span>Justiça com Afeto &amp; Vida em Flor</span>
+        </div>
+
+        <!-- Ícone Minimalista de Balança da Justiça + Folha -->
+        <svg class="hero-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="32" y1="8" x2="32" y2="54"/>
+            <line x1="20" y1="54" x2="44" y2="54"/>
+            <line x1="12" y1="20" x2="52" y2="20"/>
+            <path d="M12 20 L6 36 C6 40 18 40 18 36 Z"/>
+            <path d="M52 20 L46 36 C46 40 58 40 58 36 Z"/>
+            <circle cx="32" cy="8" r="3" fill="currentColor"/>
+        </svg>
+
+        <h1>Feliz Aniversário, <span>Mãe!</span></h1>
+        <p>Hoje celebramos a sua força, o seu cuidado infinito e a beleza que você planta em cada vida por onde passa.</p>
+
+        <div class="hero-actions">
+            <button id="open-tribute-btn" class="btn btn-primary">
+                <span>Abrir Homenagem</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- 2. CARTA PRINCIPAL (Papelaria Fina) -->
+    <main class="container" id="carta">
+        <div class="letter-wrapper reveal">
+            <div class="letter-paper">
+                <!-- Selo Dourado com Balança da Justiça -->
+                <div class="letter-seal" title="A melhor juíza da vida">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v18"/>
+                        <path d="M5 7h14"/>
+                        <path d="M5 7l-3 7c0 2 6 2 6 0L5 7z"/>
+                        <path d="M19 7l-3 7c0 2 6 2 6 0l-3-7z"/>
+                        <path d="M8 21h8"/>
+                    </svg>
+                </div>
+
+                <div class="letter-subtitle">Uma carta para você</div>
+                <h2>Para a Melhor Juíza da Vida</h2>
+
+                <div class="letter-body">
+                    <p class="salutation">Querida Mãe,</p>
+
+                    <p>
+                        Hoje é o dia de celebrar a mulher extraordinária que você é. Olhar para a sua história é testemunhar a força de alguém que sempre lutou com dignidade, coragem e determinação para conquistar cada vitória que tem. A sua formação em <strong>Direito</strong> não está apenas no diploma ou no conhecimento das leis — ela vive no seu senso natural de justiça, na sua ética e no jeito sábio e acolhedor com que você julga o mundo: <em>sempre com afeto</em>.
+                    </p>
+
+                    <p>
+                        Você tem um dom raro: o de cuidar. Mesmo nos dias corridos ou cansativos, você sempre encontra espaço no coração para pensar no próximo, oferecer uma palavra amiga, um gesto gentil e um apoio silencioso que faz toda a diferença.
+                    </p>
+
+                    <p>
+                        Assim como nas suas queridas <strong>plantas</strong>, você sabe que tudo o que vale a pena exige paciência, luz e carinho diário. É lindo ver como a casa e a nossa vida florescem sob o seu cuidado. Obrigado por nunca soltar a nossa mão, por estar sempre presente em cada capítulo e por nos ensinar, pelo exemplo, o verdadeiro significado de amor e resiliência.
+                    </p>
+
+                    <p>
+                        Que este novo ano lhe traga a mesma paz, beleza e abundância que você espalha pelo mundo. Que nunca lhe falte saúde, sorrisos leves e muitos motivos para celebrar!
+                    </p>
+                </div>
+
+                <div class="letter-signature">
+                    Com todo o meu amor,<br>
+                    Audrey
+                </div>
+            </div>
+        </div>
+
+        <!-- Divisor -->
+        <div class="divider reveal">
+            <div class="divider-line"></div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="1.5">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- 3. SEÇÃO DE 4 CARDS INTERATIVOS -->
+        <section class="reveal">
+            <div class="section-header">
+                <h2>Pequenos Motivos para Celebrar Você</h2>
+                <p>Passe o mouse ou toque em cada cartão para revelar uma mensagem especial.</p>
+            </div>
+
+            <div class="cards-grid">
+                <!-- Card 1: Justiça & Coragem -->
+                <div class="tribute-card" onclick="this.classList.toggle('active')">
+                    <div class="card-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3v18"/>
+                            <path d="M4 8h16"/>
+                            <path d="M4 8l-2 5a2 2 0 0 0 4 0L4 8z"/>
+                            <path d="M20 8l-2 5a2 2 0 0 0 4 0l-2-5z"/>
+                            <path d="M8 21h8"/>
+                        </svg>
+                    </div>
+                    <h3>Justiça &amp; Coragem</h3>
+                    <span class="card-hint">Toque para ler</span>
+                    <p class="card-message">
+                        Sua jornada no Direito é reflexo da sua alma: firme na luta pelos seus sonhos, justa nas atitudes e incansável para conquistar tudo o que construiu.
+                    </p>
+                </div>
+
+                <!-- Card 2: Cuidado & Empatia -->
+                <div class="tribute-card" onclick="this.classList.toggle('active')">
+                    <div class="card-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                    </div>
+                    <h3>Cuidado &amp; Empatia</h3>
+                    <span class="card-hint">Toque para ler</span>
+                    <p class="card-message">
+                        Você transforma o mundo ao seu redor porque sempre pensa no próximo. Seu coração generoso é o maior abrigo que alguém poderia ter.
+                    </p>
+                </div>
+
+                <!-- Card 3: Raízes Fortes -->
+                <div class="tribute-card" onclick="this.classList.toggle('active')">
+                    <div class="card-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22V12"/>
+                            <path d="M12 12C12 7 7 3 2 3c0 5 4 9 10 9z"/>
+                            <path d="M12 12c0-5 5-9 10-9 0 5-4 9-10 9z"/>
+                        </svg>
+                    </div>
+                    <h3>Raízes Fortes</h3>
+                    <span class="card-hint">Toque para ler</span>
+                    <p class="card-message">
+                        Assim como o amor que você dedica às suas plantas, você cultiva a vida com paciência e ternura, fazendo tudo ao seu redor florescer mais bonito.
+                    </p>
+                </div>
+
+                <!-- Card 4: Presença Incondicional -->
+                <div class="tribute-card" onclick="this.classList.toggle('active')">
+                    <div class="card-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                        </svg>
+                    </div>
+                    <h3>Presença Incondicional</h3>
+                    <span class="card-hint">Toque para ler</span>
+                    <p class="card-message">
+                        Obrigado por estar sempre lá — nas vitórias para aplaudir de pé e nos dias difíceis para segurar a minha mão com a sua força serena.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SEÇÃO INTERATIVA: Regar com Carinho -->
+        <section class="interactive-section reveal">
+            <h2 class="serif" style="font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin-bottom: 0.6rem;">
+                Um Jardim de Gratidão
+            </h2>
+            <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto;">
+                Clique no botão abaixo para regar com carinho e enviar um abraço virtual bem apertado.
+            </p>
+
+            <!-- Planta SVG que cresce e floresce -->
+            <div class="plant-stage" id="plant-stage">
+                <svg class="plant-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Sombra suave sob o vaso -->
+                    <ellipse cx="100" cy="212" rx="40" ry="6" fill="rgba(59, 82, 65, 0.14)"/>
+
+                    <!-- Caule reto e centralizado exatamente em x = 100 -->
+                    <path class="stem" d="M100 170 L100 75" stroke="#3B5241" stroke-width="5.5" stroke-linecap="round"/>
+
+                    <!-- Folha Esquerda nascendo exatamente de x = 100 -->
+                    <path class="leaf-left" d="M100 132 C68 132 56 108 66 92 C84 92 100 110 100 132 Z" fill="#7A9A7E"/>
+                    
+                    <!-- Folha Direita nascendo exatamente de x = 100 -->
+                    <path class="leaf-right" d="M100 120 C132 120 144 96 134 80 C116 80 100 98 100 120 Z" fill="#3B5241"/>
+
+                    <!-- Grupo externo fixo no topo exato do caule (100, 75) -->
+                    <g id="flower-head" transform="translate(100, 75)">
+                        <!-- Grupo interno animado com scale() a partir da origem (0, 0) -->
+                        <g class="flower-bloom">
+                            <!-- 8 pétalas externas rotacionadas em torno de (0, 0) -->
+                            <ellipse cx="0" cy="-24" rx="11" ry="22" fill="#E8A598" stroke="#FFFFFF" stroke-width="1.2" transform="rotate(0)"/>
+                            <ellipse cx="0" cy="-24" rx="11" ry="22" fill="#F2D1C9" stroke="#FFFFFF" stroke-width="1.2" transform="rotate(45)"/>
+                            <ellipse cx="0" cy="-24" rx="11" ry="22" fill="#E8A598" stroke="#FFFFFF" stroke-width="1.2" transform="rotate(90)"/>
+                            <ellipse cx="0" cy="-24" rx="11" ry="22" fill="#F2D1C9" stroke="#FFFFFF" stroke-width="1.2" transform="rotate(135)"/>
+                            <ellipse cx="0" cy="-24" rx="11" ry="22" fill="#E8A598" stroke="#FFFFFF" stroke-width="1.2" transform="rotate(180)"/>
+                            <ellipse cx="0" cy="-24" rx="11" ry="22" fill="#F2D1C9" stroke="#FFFFFF" stroke-width="1.2" transform="rotate(225)"/>
+                            <ellipse cx="0" cy="-24" rx="11" ry="22" fill="#E8A598" stroke="#FFFFFF" stroke-width="1.2" transform="rotate(270)"/>
+                            <ellipse cx="0" cy="-24" rx="11" ry="22" fill="#F2D1C9" stroke="#FFFFFF" stroke-width="1.2" transform="rotate(315)"/>
+
+                            <!-- 4 pétalas internas em branco-pérola -->
+                            <ellipse cx="0" cy="-16" rx="7.5" ry="13" fill="#FFF7EB" opacity="0.95" transform="rotate(0)"/>
+                            <ellipse cx="0" cy="-16" rx="7.5" ry="13" fill="#FFF7EB" opacity="0.95" transform="rotate(90)"/>
+                            <ellipse cx="0" cy="-16" rx="7.5" ry="13" fill="#FFF7EB" opacity="0.95" transform="rotate(180)"/>
+                            <ellipse cx="0" cy="-16" rx="7.5" ry="13" fill="#FFF7EB" opacity="0.95" transform="rotate(270)"/>
+
+                            <!-- Miolo dourado centralizado em (0, 0) -->
+                            <circle cx="0" cy="0" r="14" fill="#C5A059" stroke="#E4CFA3" stroke-width="2.5"/>
+                            <circle cx="-4" cy="-4" r="2.2" fill="#FFF7EB" opacity="0.8"/>
+                            <circle cx="4" cy="-2.5" r="1.8" fill="#FFF7EB" opacity="0.7"/>
+                            <circle cx="0" cy="4" r="2" fill="#FFF7EB" opacity="0.7"/>
+                        </g>
+                    </g>
+
+                    <!-- Vaso Terracota centralizado em x = 100 (por cima da base do caule) -->
+                    <path d="M64 173 H136 L126 210 H74 Z" fill="#C27B66"/>
+                    <rect x="58" y="165" width="84" height="10" rx="4" fill="#B16955"/>
+                </svg>
+            </div>
+
+            <button id="water-btn" class="btn btn-gold">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                </svg>
+                <span>Regar com Carinho &amp; Abraçar</span>
+            </button>
+
+            <div class="love-message-box" id="love-message-box">
+                <p id="love-message-text">
+                    "O seu abraço é o lugar mais seguro e florido do mundo. Te amo infinitamente, mãe!"
+                </p>
+                <div class="love-counter" id="love-counter"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>Feito com <span class="heart">&hearts;</span> para celebrar a sua vida &bull; Feliz Aniversário, Mãe!</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- 1. CONFIGURAÇÃO DO CANVAS DE PARTÍCULAS ---
+        const canvas = document.getElementById('effects-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationFrameId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Paleta botânica e dourada para confetes
+        const confettiColors = ['#C5A059', '#E4CFA3', '#7A9A7E', '#3B5241', '#FFFFFF', '#C27B66'];
+
+        function launchConfetti(amount = 90) {
+            for (let i = 0; i < amount; i++) {
+                particles.push({
+                    type: 'confetti',
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * -canvas.height * 0.4 - 20,
+                    size: Math.random() * 8 + 5,
+                    color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                    speedY: Math.random() * 3 + 2,
+                    speedX: Math.random() * 2 - 1,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 6 - 3,
+                    opacity: 1
+                });
+            }
+            if (!animationFrameId) animateParticles();
+        }
+
+        function launchLeavesAndHearts(amount = 35) {
+            const symbols = ['heart', 'leaf'];
+            for (let i = 0; i < amount; i++) {
+                particles.push({
+                    type: symbols[Math.floor(Math.random() * symbols.length)],
+                    x: canvas.width / 2 + (Math.random() * 260 - 130),
+                    y: canvas.height * 0.65,
+                    size: Math.random() * 10 + 10,
+                    color: Math.random() > 0.5 ? '#C27B66' : '#7A9A7E',
+                    speedY: -(Math.random() * 3.5 + 2),
+                    speedX: Math.random() * 3 - 1.5,
+                    rotation: Math.random() * 40 - 20,
+                    rotationSpeed: Math.random() * 2 - 1,
+                    opacity: 1
+                });
+            }
+            if (!animationFrameId) animateParticles();
+        }
+
+        function drawHeart(x, y, size, color, opacity) {
+            ctx.save();
+            ctx.globalAlpha = opacity;
+            ctx.fillStyle = color;
+            ctx.translate(x, y);
+            ctx.beginPath();
+            ctx.moveTo(0, size * 0.3);
+            ctx.bezierCurveTo(-size * 0.5, -size * 0.3, -size, size * 0.2, 0, size);
+            ctx.bezierCurveTo(size, size * 0.2, size * 0.5, -size * 0.3, 0, size * 0.3);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawLeaf(x, y, size, color, rotation, opacity) {
+            ctx.save();
+            ctx.globalAlpha = opacity;
+            ctx.fillStyle = color;
+            ctx.translate(x, y);
+            ctx.rotate(rotation * Math.PI / 180);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, size * 0.7, size * 0.32, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach((p, index) => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += p.rotationSpeed;
+
+                if (p.type === 'confetti') {
+                    p.opacity -= 0.004;
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.opacity);
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rotation * Math.PI / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    ctx.restore();
+                } else if (p.type === 'heart') {
+                    p.opacity -= 0.007;
+                    drawHeart(p.x, p.y, p.size, p.color, Math.max(0, p.opacity));
+                } else if (p.type === 'leaf') {
+                    p.opacity -= 0.007;
+                    drawLeaf(p.x, p.y, p.size, p.color, p.rotation, Math.max(0, p.opacity));
+                }
+
+                if (p.opacity <= 0 || p.y > canvas.height + 30 || p.y < -canvas.height) {
+                    particles.splice(index, 1);
+                }
+            });
+
+            if (particles.length > 0) {
+                animationFrameId = requestAnimationFrame(animateParticles);
+            } else {
+                animationFrameId = null;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // --- 2. BOTÃO "ABRIR HOMENAGEM" ---
+        const openBtn = document.getElementById('open-tribute-btn');
+        openBtn.addEventListener('click', () => {
+            launchConfetti(110);
+            document.getElementById('carta').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // --- 3. BOTÃO "REGAR COM CARINHO" ---
+        const waterBtn = document.getElementById('water-btn');
+        const plantStage = document.getElementById('plant-stage');
+        const loveBox = document.getElementById('love-message-box');
+        const loveText = document.getElementById('love-message-text');
+        const loveCounter = document.getElementById('love-counter');
+
+        let hugCount = 0;
+        const sweetMessages = [
+            "\"O seu abraço é o lugar mais seguro e florido do mundo. Te amo infinitamente, mãe!\"",
+            "\"Obrigado por me ensinar a ter raízes fortes e a florir com justiça e gentileza.\"",
+            "\"Cada carinho seu faz a vida valer ainda mais a pena. Feliz vida, mãe!\""
+        ];
+
+        waterBtn.addEventListener('click', () => {
+            hugCount++;
+            plantStage.classList.add('bloomed');
+            launchLeavesAndHearts(35);
+
+            const messageIndex = (hugCount - 1) % sweetMessages.length;
+            loveText.textContent = sweetMessages[messageIndex];
+            loveCounter.textContent = hugCount === 1
+                ? "1 abraço virtual e uma flor desabrochada!"
+                : `${hugCount} abraços virtuais enviados com muito amor!`;
+
+            loveBox.style.display = 'block';
+        });
+
+        // --- 4. ANIMAÇÃO DE REVELAÇÃO AO ROLAR A PÁGINA ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
